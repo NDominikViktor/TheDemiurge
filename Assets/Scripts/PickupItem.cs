@@ -1,0 +1,88 @@
+using System.Collections;
+using UnityEngine;
+
+[RequireComponent(typeof(Rigidbody))]
+public class PickupItem : MonoBehaviour
+{
+    [Header("Materials")]
+    public Material cheapMaterial; // PS2 look, when lying in the world
+    public Material niceMaterial;  // detailed look, when held
+
+    [Header("Pop effect")]
+    public float popAmount = 0.3f;
+    public float popDuration = 0.25f;
+
+    private Rigidbody rb;
+    private Collider[] colliders;
+    private Renderer[] renderers;
+    private Vector3 originalScale;
+
+    void Awake()
+    {
+        rb = GetComponent<Rigidbody>();
+        colliders = GetComponentsInChildren<Collider>();
+        renderers = GetComponentsInChildren<Renderer>();
+        originalScale = transform.localScale;
+
+        SetMaterial(cheapMaterial);
+    }
+
+    public void Pickup(Transform holdPoint)
+    {
+        // Fizika ki, hogy ne lökje el a játékost és ne essen el
+        rb.isKinematic = true;
+        foreach (Collider c in colliders)
+            c.enabled = false;
+
+        transform.SetParent(holdPoint);
+        transform.localPosition = Vector3.zero;
+        transform.localRotation = Quaternion.identity;
+
+        SetMaterial(niceMaterial);
+        PlayEffect(0.8f);
+    }
+
+    public void Drop()
+    {
+        transform.SetParent(null);
+
+        foreach (Collider c in colliders)
+            c.enabled = true;
+        rb.isKinematic = false;
+
+        SetMaterial(cheapMaterial);
+        PlayEffect(0.4f);
+    }
+
+    void PlayEffect(float flashStrength)
+    {
+        if (SwapEffect.Instance != null)
+            SwapEffect.Instance.Flash(flashStrength);
+
+        StopAllCoroutines();
+        StartCoroutine(PopRoutine());
+    }
+
+    // A tárgy egy pillanatra megnõ, aztán visszaáll
+    IEnumerator PopRoutine()
+    {
+        float t = 0f;
+        while (t < popDuration)
+        {
+            t += Time.deltaTime;
+            float k = Mathf.Sin(Mathf.Clamp01(t / popDuration) * Mathf.PI);
+            transform.localScale = originalScale * (1f + popAmount * k);
+            yield return null;
+        }
+        transform.localScale = originalScale;
+    }
+
+    void SetMaterial(Material mat)
+    {
+        if (mat == null)
+            return;
+
+        foreach (Renderer r in renderers)
+            r.sharedMaterial = mat;
+    }
+}
