@@ -807,7 +807,7 @@ GameObject:
   - component: {fileID: 678766420}
   - component: {fileID: 678766419}
   - component: {fileID: 678766424}
-  - component: {fileID: 678766423}
+  - component: {fileID: 678766425}
   m_Layer: 0
   m_Name: Pickup_Cube
   m_TagString: Untagged
@@ -908,22 +908,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &678766423
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 678766418}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e51fa5358fb4a6e4595ab25146ea2a1c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PickupItem
-  cheapMaterial: {fileID: 2100000, guid: e8d5aba5b01b4ae4b8cc69bb945b4507, type: 2}
-  niceMaterial: {fileID: 2100000, guid: a234742f382c360439d933ca5234ecb1, type: 2}
-  popAmount: 0.3
-  popDuration: 0.25
 --- !u!54 &678766424
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -951,6 +935,22 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &678766425
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 678766418}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e51fa5358fb4a6e4595ab25146ea2a1c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PickupItem
+  cheapMaterial: {fileID: 2100000, guid: e8d5aba5b01b4ae4b8cc69bb945b4507, type: 2}
+  niceMaterial: {fileID: 2100000, guid: a234742f382c360439d933ca5234ecb1, type: 2}
+  popAmount: 0.3
+  popDuration: 0.25
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -1269,6 +1269,7 @@ GameObject:
   - component: {fileID: 1650212439}
   - component: {fileID: 1650212441}
   - component: {fileID: 1650212440}
+  - component: {fileID: 1650212442}
   m_Layer: 0
   m_Name: Player
   m_TagString: MainCamera
@@ -1363,6 +1364,20 @@ MonoBehaviour:
   cameraTransform: {fileID: 330585546}
   holdPoint: {fileID: 1332583589}
   reach: 3
+--- !u!114 &1650212442
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1650212436}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8b395cf2422f4f439663adfe341d2cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SwapEffect
+  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  flashDuration: 0.2
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

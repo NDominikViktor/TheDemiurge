@@ -4,6 +4,9 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody))]
 public class PickupItem : MonoBehaviour
 {
+    [Header("Identity")]
+    public string itemId = "Item";
+
     [Header("Materials")]
     public Material cheapMaterial; // PS2 look, when lying in the world
     public Material niceMaterial;  // detailed look, when held
