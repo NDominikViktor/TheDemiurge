@@ -10,7 +10,8 @@ public class PlayerInteraction : MonoBehaviour
     private PickupItem heldItem;
     private string hintText = "";
     private float hintTimer;
-    private GUIStyle hintStyle;
+    private string promptText = "";
+    private GUIStyle textStyle;
 
     void Start()
     {
@@ -23,18 +24,44 @@ public class PlayerInteraction : MonoBehaviour
         if (hintTimer > 0f)
             hintTimer -= Time.deltaTime;
 
+        UpdatePrompt();
+
         if (Keyboard.current.eKey.wasPressedThisFrame)
             Interact();
     }
 
+    // Megnézi, mire nézünk (ajtó, tárgy vagy semmi)
+    void GetTarget(out Door door, out PickupItem item)
+    {
+        door = null;
+        item = null;
+
+        Ray ray = new Ray(cameraTransform.position, cameraTransform.forward);
+        if (Physics.Raycast(ray, out RaycastHit hit, reach))
+        {
+            door = hit.collider.GetComponentInParent<Door>();
+            item = hit.collider.GetComponentInParent<PickupItem>();
+        }
+    }
+
+    // Kis felirat, ami megmondja, mit lehet csinálni
+    void UpdatePrompt()
+    {
+        GetTarget(out Door door, out PickupItem item);
+
+        if (heldItem != null)
+            promptText = door != null ? "[E] Use item" : "[E] Drop";
+        else if (item != null)
+            promptText = "[E] Pick up";
+        else if (door != null)
+            promptText = "[E] Open";
+        else
+            promptText = "";
+    }
+
     void Interact()
     {
-        // Sugár a kamera közepébõl elõre
-        Ray ray = new Ray(cameraTransform.position, cameraTransform.forward);
-        bool didHit = Physics.Raycast(ray, out RaycastHit hit, reach);
-
-        Door door = didHit ? hit.collider.GetComponentInParent<Door>() : null;
-        PickupItem item = didHit ? hit.collider.GetComponentInParent<PickupItem>() : null;
+        GetTarget(out Door door, out PickupItem item);
 
         if (heldItem != null)
         {
@@ -46,7 +73,8 @@ public class PlayerInteraction : MonoBehaviour
                 return;
             }
 
-            Drop();
+            heldItem.Drop();
+            heldItem = null;
             return;
         }
 
@@ -63,12 +91,6 @@ public class PlayerInteraction : MonoBehaviour
         }
     }
 
-    void Drop()
-    {
-        heldItem.Drop();
-        heldItem = null;
-    }
-
     void ShowHint(string text)
     {
         hintText = text;
@@ -77,18 +99,19 @@ public class PlayerInteraction : MonoBehaviour
 
     void OnGUI()
     {
-        if (hintTimer <= 0f)
-            return;
-
-        if (hintStyle == null)
+        if (textStyle == null)
         {
-            hintStyle = new GUIStyle(GUI.skin.label);
-            hintStyle.fontSize = 24;
-            hintStyle.alignment = TextAnchor.MiddleCenter;
-            hintStyle.normal.textColor = Color.white;
+            textStyle = new GUIStyle(GUI.skin.label);
+            textStyle.fontSize = 24;
+            textStyle.alignment = TextAnchor.MiddleCenter;
+            textStyle.normal.textColor = Color.white;
         }
 
+        string text = hintTimer > 0f ? hintText : promptText;
+        if (string.IsNullOrEmpty(text))
+            return;
+
         Rect rect = new Rect(0, Screen.height / 2f + 40f, Screen.width, 40f);
-        GUI.Label(rect, hintText, hintStyle);
+        GUI.Label(rect, text, textStyle);
     }
 }
