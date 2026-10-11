@@ -12,6 +12,7 @@ public class PlayerInteraction : MonoBehaviour
     private float hintTimer;
     private string promptText = "";
     private GUIStyle textStyle;
+    private GUIStyle messageStyle;
 
     void Start()
     {
@@ -107,11 +108,34 @@ public class PlayerInteraction : MonoBehaviour
             textStyle.normal.textColor = Color.white;
         }
 
+        DrawHeldMessage();
+
         string text = hintTimer > 0f ? hintText : promptText;
         if (string.IsNullOrEmpty(text))
             return;
 
         Rect rect = new Rect(0, Screen.height / 2f + 40f, Screen.width, 40f);
         GUI.Label(rect, text, textStyle);
+    }
+
+    // A kézben tartott tárgy üzenete (pl. levél szövege)
+    void DrawHeldMessage()
+    {
+        if (heldItem == null || string.IsNullOrEmpty(heldItem.heldMessage))
+            return;
+
+        if (messageStyle == null)
+        {
+            messageStyle = new GUIStyle(GUI.skin.box);
+            messageStyle.fontSize = 28;
+            messageStyle.wordWrap = true;
+            messageStyle.alignment = TextAnchor.MiddleCenter;
+            messageStyle.normal.textColor = Color.white;
+            messageStyle.padding = new RectOffset(20, 20, 20, 20);
+        }
+
+        float width = Mathf.Min(Screen.width * 0.6f, 700f);
+        Rect rect = new Rect((Screen.width - width) / 2f, Screen.height * 0.12f, width, 140f);
+        GUI.Box(rect, heldItem.heldMessage, messageStyle);
     }
 }

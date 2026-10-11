@@ -7,6 +7,10 @@ public class PickupItem : MonoBehaviour
     [Header("Identity")]
     public string itemId = "Item";
 
+    [Header("Message")]
+    [TextArea]
+    public string heldMessage; // shown on screen while held
+
     [Header("Materials")]
     public Material cheapMaterial; // PS2 look, when lying in the world
     public Material niceMaterial;  // detailed look, when held
