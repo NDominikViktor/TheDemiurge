@@ -31,29 +31,40 @@ public class PlayerInteraction : MonoBehaviour
             Interact();
     }
 
-    // Megnézi, mire nézünk (ajtó, tárgy vagy semmi)
-    void GetTarget(out Door door, out PickupItem item)
+    // Megnézi, mire nézünk (ajtó, tárgy, NPC vagy semmi)
+    void GetTarget(out Door door, out PickupItem item, out NpcReceiver npc)
     {
         door = null;
         item = null;
+        npc = null;
 
         Ray ray = new Ray(cameraTransform.position, cameraTransform.forward);
         if (Physics.Raycast(ray, out RaycastHit hit, reach))
         {
             door = hit.collider.GetComponentInParent<Door>();
             item = hit.collider.GetComponentInParent<PickupItem>();
+            npc = hit.collider.GetComponentInParent<NpcReceiver>();
         }
     }
 
     // Kis felirat, ami megmondja, mit lehet csinálni
     void UpdatePrompt()
     {
-        GetTarget(out Door door, out PickupItem item);
+        GetTarget(out Door door, out PickupItem item, out NpcReceiver npc);
 
         if (heldItem != null)
-            promptText = door != null ? "[E] Use item" : "[E] Drop";
+        {
+            if (npc != null)
+                promptText = "[E] Give item";
+            else if (door != null)
+                promptText = "[E] Use item";
+            else
+                promptText = "[E] Drop";
+        }
         else if (item != null)
             promptText = "[E] Pick up";
+        else if (npc != null)
+            promptText = "[E] Talk";
         else if (door != null)
             promptText = "[E] Open";
         else
@@ -62,15 +73,30 @@ public class PlayerInteraction : MonoBehaviour
 
     void Interact()
     {
-        GetTarget(out Door door, out PickupItem item);
+        GetTarget(out Door door, out PickupItem item, out NpcReceiver npc);
 
         if (heldItem != null)
         {
-            // Kézben van valami: ajtóra nézve megpróbáljuk kinyitni, különben leejtjük
+            // NPC-nek adjuk a tárgyat
+            if (npc != null)
+            {
+                if (npc.TryGive(heldItem, out string response))
+                {
+                    if (SwapEffect.Instance != null)
+                        SwapEffect.Instance.Flash(0.6f);
+
+                    Destroy(heldItem.gameObject);
+                    heldItem = null;
+                }
+                ShowHint(response, 4f);
+                return;
+            }
+
+            // Ajtóra nézve megpróbáljuk kinyitni
             if (door != null)
             {
                 if (!door.TryOpen(heldItem))
-                    ShowHint("This item does not fit.");
+                    ShowHint("This item does not fit.", 2f);
                 return;
             }
 
@@ -85,17 +111,21 @@ public class PlayerInteraction : MonoBehaviour
             heldItem = item;
             heldItem.Pickup(holdPoint);
         }
+        else if (npc != null)
+        {
+            ShowHint(npc.Talk(), 5f);
+        }
         else if (door != null)
         {
             if (!door.TryOpen(null))
-                ShowHint("The door is locked.");
+                ShowHint("The door is locked.", 2f);
         }
     }
 
-    void ShowHint(string text)
+    void ShowHint(string text, float duration)
     {
         hintText = text;
-        hintTimer = 2f;
+        hintTimer = duration;
     }
 
     void OnGUI()

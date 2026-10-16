@@ -20,12 +20,21 @@ public class Door : MonoBehaviour
 
         if (heldItem != null && heldItem.itemId == requiredItemId)
         {
-            isOpen = true;
-            StartCoroutine(SlideOpen());
+            Open();
             return true;
         }
 
         return false;
+    }
+
+    // Kulcs nélkül is kinyitható (pl. egy NPC nyitja)
+    public void Open()
+    {
+        if (isOpen)
+            return;
+
+        isOpen = true;
+        StartCoroutine(SlideOpen());
     }
 
     IEnumerator SlideOpen()
@@ -41,7 +50,7 @@ public class Door : MonoBehaviour
             transform.position = Vector3.Lerp(start, end, k);
             yield return null;
         }
-        
+
         transform.position = end;
     }
 }
