@@ -19,6 +19,9 @@ public class PickupItem : MonoBehaviour
     public float popAmount = 0.3f;
     public float popDuration = 0.25f;
 
+    // Ha igaz, a világ már kész: minden tárgy mindig szép
+    public static bool worldRevealed;
+
     private Rigidbody rb;
     private Collider[] colliders;
     private Renderer[] renderers;
@@ -84,8 +87,16 @@ public class PickupItem : MonoBehaviour
         transform.localScale = originalScale;
     }
 
+    public void ForceNice()
+    {
+        SetMaterial(niceMaterial);
+    }
+
     void SetMaterial(Material mat)
     {
+        if (worldRevealed)
+            mat = niceMaterial;
+
         if (mat == null)
             return;
 

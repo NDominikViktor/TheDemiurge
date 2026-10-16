@@ -11,6 +11,7 @@ public class PlayerInteraction : MonoBehaviour
     private string hintText = "";
     private float hintTimer;
     private string promptText = "";
+    private TouchSwap lastTouch;
     private GUIStyle textStyle;
     private GUIStyle messageStyle;
 
@@ -37,6 +38,7 @@ public class PlayerInteraction : MonoBehaviour
         door = null;
         item = null;
         npc = null;
+        lastTouch = null;
 
         Ray ray = new Ray(cameraTransform.position, cameraTransform.forward);
         if (Physics.Raycast(ray, out RaycastHit hit, reach))
@@ -44,6 +46,7 @@ public class PlayerInteraction : MonoBehaviour
             door = hit.collider.GetComponentInParent<Door>();
             item = hit.collider.GetComponentInParent<PickupItem>();
             npc = hit.collider.GetComponentInParent<NpcReceiver>();
+            lastTouch = hit.collider.GetComponentInParent<TouchSwap>();
         }
     }
 
@@ -51,6 +54,10 @@ public class PlayerInteraction : MonoBehaviour
     void UpdatePrompt()
     {
         GetTarget(out Door door, out PickupItem item, out NpcReceiver npc);
+
+        // Amire nézünk, az szép lesz, amíg hozzáérünk
+        if (lastTouch != null)
+            lastTouch.Touch();
 
         if (heldItem != null)
         {
@@ -74,6 +81,10 @@ public class PlayerInteraction : MonoBehaviour
     void Interact()
     {
         GetTarget(out Door door, out PickupItem item, out NpcReceiver npc);
+
+        // Beszélgetés közben az NPC tovább marad szép
+        if (lastTouch != null)
+            lastTouch.Touch(npc != null ? 4f : 1f);
 
         if (heldItem != null)
         {

@@ -132,6 +132,7 @@ GameObject:
   - component: {fileID: 36823681}
   - component: {fileID: 36823680}
   - component: {fileID: 36823679}
+  - component: {fileID: 36823684}
   m_Layer: 0
   m_Name: Door3
   m_TagString: Untagged
@@ -247,6 +248,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &36823684
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 36823678}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd68dc6b3cbb0464e8ee47f030aa4aaa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TouchSwap
+  cheapMaterial: {fileID: 2100000, guid: 75859026219e0674891348cb3e8d7487, type: 2}
+  niceMaterial: {fileID: 2100000, guid: 3eaeb4d0230e1b84b89cfe3c1a38dabc, type: 2}
+  lingerTime: 0.7
 --- !u!1 &51343638
 GameObject:
   m_ObjectHideFlags: 0
@@ -1253,6 +1269,7 @@ GameObject:
   - component: {fileID: 502422684}
   - component: {fileID: 502422683}
   - component: {fileID: 502422687}
+  - component: {fileID: 502422688}
   m_Layer: 0
   m_Name: Door
   m_TagString: Untagged
@@ -1368,6 +1385,21 @@ MonoBehaviour:
   requiredItemId: Key
   openOffset: {x: 0, y: 3.2, z: 0}
   openDuration: 1.2
+--- !u!114 &502422688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 502422682}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd68dc6b3cbb0464e8ee47f030aa4aaa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TouchSwap
+  cheapMaterial: {fileID: 2100000, guid: 75859026219e0674891348cb3e8d7487, type: 2}
+  niceMaterial: {fileID: 2100000, guid: 3eaeb4d0230e1b84b89cfe3c1a38dabc, type: 2}
+  lingerTime: 0.7
 --- !u!1 &678766418
 GameObject:
   m_ObjectHideFlags: 0
@@ -2197,6 +2229,7 @@ GameObject:
   - component: {fileID: 1019021448}
   - component: {fileID: 1019021447}
   - component: {fileID: 1019021446}
+  - component: {fileID: 1019021451}
   m_Layer: 0
   m_Name: NPC_Faceless
   m_TagString: Untagged
@@ -2316,6 +2349,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1019021451
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1019021445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd68dc6b3cbb0464e8ee47f030aa4aaa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TouchSwap
+  cheapMaterial: {fileID: 2100000, guid: 4cd97a1acb4d0194f92bf93dda01d50b, type: 2}
+  niceMaterial: {fileID: 2100000, guid: 5d1c02b5e18a13e49af1cb9489254722, type: 2}
+  lingerTime: 0.7
 --- !u!1 &1026664421
 GameObject:
   m_ObjectHideFlags: 0
@@ -3566,6 +3614,7 @@ GameObject:
   - component: {fileID: 1770478373}
   - component: {fileID: 1770478372}
   - component: {fileID: 1770478371}
+  - component: {fileID: 1770478376}
   m_Layer: 0
   m_Name: Door2
   m_TagString: Untagged
@@ -3681,6 +3730,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1770478376
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1770478370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd68dc6b3cbb0464e8ee47f030aa4aaa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TouchSwap
+  cheapMaterial: {fileID: 2100000, guid: 75859026219e0674891348cb3e8d7487, type: 2}
+  niceMaterial: {fileID: 2100000, guid: 3eaeb4d0230e1b84b89cfe3c1a38dabc, type: 2}
+  lingerTime: 0.7
 --- !u!1 &1880121987
 GameObject:
   m_ObjectHideFlags: 0
