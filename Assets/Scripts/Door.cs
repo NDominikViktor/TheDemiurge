@@ -35,6 +35,9 @@ public class Door : MonoBehaviour
 
         isOpen = true;
         StartCoroutine(SlideOpen());
+
+        if (GameAudio.Instance != null)
+            GameAudio.Instance.PlayDoorOpen();
     }
 
     IEnumerator SlideOpen()

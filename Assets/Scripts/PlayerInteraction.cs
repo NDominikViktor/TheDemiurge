@@ -99,6 +99,9 @@ public class PlayerInteraction : MonoBehaviour
                     Destroy(heldItem.gameObject);
                     heldItem = null;
                 }
+                if (GameAudio.Instance != null)
+                    GameAudio.Instance.PlayNpcTalk();
+
                 ShowHint(response, 4f);
                 return;
             }
@@ -124,6 +127,9 @@ public class PlayerInteraction : MonoBehaviour
         }
         else if (npc != null)
         {
+            if (GameAudio.Instance != null)
+                GameAudio.Instance.PlayNpcTalk();
+
             ShowHint(npc.Talk(), 5f);
         }
         else if (door != null)

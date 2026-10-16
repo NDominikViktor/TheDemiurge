@@ -1,0 +1,49 @@
+using UnityEngine;
+
+public class GameAudio : MonoBehaviour
+{
+    public static GameAudio Instance;
+
+    [Header("Clips")]
+    public AudioClip pickup;
+    public AudioClip drop;
+    public AudioClip doorOpen;
+    public AudioClip npcTalk;
+    public AudioClip ambient;
+
+    [Header("Volume")]
+    [Range(0f, 1f)] public float sfxVolume = 0.8f;
+    [Range(0f, 1f)] public float ambientVolume = 0.25f;
+
+    private AudioSource sfxSource;
+    private AudioSource ambientSource;
+
+    void Awake()
+    {
+        Instance = this;
+
+        sfxSource = gameObject.AddComponent<AudioSource>();
+        sfxSource.spatialBlend = 0f;
+        sfxSource.playOnAwake = false;
+
+        ambientSource = gameObject.AddComponent<AudioSource>();
+        ambientSource.spatialBlend = 0f;
+        ambientSource.loop = true;
+        ambientSource.volume = ambientVolume;
+        ambientSource.clip = ambient;
+
+        if (ambient != null)
+            ambientSource.Play();
+    }
+
+    public void PlayPickup() { Play(pickup); }
+    public void PlayDrop() { Play(drop); }
+    public void PlayDoorOpen() { Play(doorOpen); }
+    public void PlayNpcTalk() { Play(npcTalk); }
+
+    void Play(AudioClip clip)
+    {
+        if (clip != null)
+            sfxSource.PlayOneShot(clip, sfxVolume);
+    }
+}

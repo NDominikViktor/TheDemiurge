@@ -50,6 +50,9 @@ public class PickupItem : MonoBehaviour
 
         SetMaterial(niceMaterial);
         PlayEffect(0.8f);
+
+        if (GameAudio.Instance != null)
+            GameAudio.Instance.PlayPickup();
     }
 
     public void Drop()
@@ -62,6 +65,9 @@ public class PickupItem : MonoBehaviour
 
         SetMaterial(cheapMaterial);
         PlayEffect(0.4f);
+
+        if (GameAudio.Instance != null)
+            GameAudio.Instance.PlayDrop();
     }
 
     void PlayEffect(float flashStrength)
