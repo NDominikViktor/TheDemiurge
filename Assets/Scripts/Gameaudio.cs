@@ -10,6 +10,7 @@ public class GameAudio : MonoBehaviour
     public AudioClip doorOpen;
     public AudioClip npcTalk;
     public AudioClip ambient;
+    public AudioClip glitch;
 
     [Header("Volume")]
     [Range(0f, 1f)] public float sfxVolume = 0.8f;
@@ -40,6 +41,7 @@ public class GameAudio : MonoBehaviour
     public void PlayDrop() { Play(drop); }
     public void PlayDoorOpen() { Play(doorOpen); }
     public void PlayNpcTalk() { Play(npcTalk); }
+    public void PlayGlitch() { Play(glitch); }
 
     void Play(AudioClip clip)
     {

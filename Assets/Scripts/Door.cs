@@ -38,6 +38,9 @@ public class Door : MonoBehaviour
 
         if (GameAudio.Instance != null)
             GameAudio.Instance.PlayDoorOpen();
+
+        if (GlitchEffect.Instance != null)
+            GlitchEffect.Instance.Trigger(0.5f);
     }
 
     IEnumerator SlideOpen()

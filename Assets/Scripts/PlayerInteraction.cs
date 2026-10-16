@@ -96,6 +96,9 @@ public class PlayerInteraction : MonoBehaviour
                     if (SwapEffect.Instance != null)
                         SwapEffect.Instance.Flash(0.6f);
 
+                    if (GlitchEffect.Instance != null)
+                        GlitchEffect.Instance.Trigger(0.6f);
+
                     Destroy(heldItem.gameObject);
                     heldItem = null;
                 }

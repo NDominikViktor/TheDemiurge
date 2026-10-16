@@ -75,6 +75,9 @@ public class PickupItem : MonoBehaviour
         if (SwapEffect.Instance != null)
             SwapEffect.Instance.Flash(flashStrength);
 
+        if (GlitchEffect.Instance != null)
+            GlitchEffect.Instance.Trigger(flashStrength * 0.35f);
+
         StopAllCoroutines();
         StartCoroutine(PopRoutine());
     }

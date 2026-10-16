@@ -1290,6 +1290,7 @@ MonoBehaviour:
   doorOpen: {fileID: 8300000, guid: 1b77d257581ff6141be2ce870b08fde1, type: 3}
   npcTalk: {fileID: 8300000, guid: 0c3429941788e5a408be519adeb3a0f6, type: 3}
   ambient: {fileID: 8300000, guid: 43a25dc2269d192428ae0704c092b760, type: 3}
+  glitch: {fileID: 8300000, guid: 63b2f1cab59587347a06118ba197a282, type: 3}
   sfxVolume: 0.8
   ambientVolume: 0.25
 --- !u!4 &467656701
@@ -3212,6 +3213,57 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1411245773
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1411245775}
+  - component: {fileID: 1411245774}
+  m_Layer: 0
+  m_Name: GlitchEffect
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1411245774
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1411245773}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90556f629ee0f514392ff65c6c53e356, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GlitchEffect
+  glitchMaterial: {fileID: 2100000, guid: 1c1daa532bea3b640b733048e4b9a5a2, type: 2}
+  worldMaterials:
+  - {fileID: 2100000, guid: e24b4591448097a43a2a6514b36deb46, type: 2}
+  - {fileID: 2100000, guid: 7cd3b6b8e6234e8439fd27bdb4e55473, type: 2}
+  cameraTransform: {fileID: 0}
+  shakeAmount: 0.03
+  flickerInterval: 0.05
+--- !u!4 &1411245775
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1411245773}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.68022, y: -0, z: 17.70207}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1524525842
 GameObject:
   m_ObjectHideFlags: 0
@@ -4214,3 +4266,4 @@ SceneRoots:
   - {fileID: 1524525848}
   - {fileID: 2029008306}
   - {fileID: 467656701}
+  - {fileID: 1411245775}
