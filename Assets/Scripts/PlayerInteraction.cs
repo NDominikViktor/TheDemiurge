@@ -12,6 +12,11 @@ public class PlayerInteraction : MonoBehaviour
     private float hintTimer;
     private string promptText = "";
     private TouchSwap lastTouch;
+    private WorkerNpc lastWorker;
+    private ChoppableTree lastTree;
+    private WorkerNpc selectedWorker;
+    private Vector3 lastHitPoint;
+    private bool lastHitSomething;
     private GUIStyle textStyle;
     private GUIStyle messageStyle;
 
@@ -39,6 +44,9 @@ public class PlayerInteraction : MonoBehaviour
         item = null;
         npc = null;
         lastTouch = null;
+        lastWorker = null;
+        lastTree = null;
+        lastHitSomething = false;
 
         Ray ray = new Ray(cameraTransform.position, cameraTransform.forward);
         if (Physics.Raycast(ray, out RaycastHit hit, reach))
@@ -47,6 +55,10 @@ public class PlayerInteraction : MonoBehaviour
             item = hit.collider.GetComponentInParent<PickupItem>();
             npc = hit.collider.GetComponentInParent<NpcReceiver>();
             lastTouch = hit.collider.GetComponentInParent<TouchSwap>();
+            lastWorker = hit.collider.GetComponentInParent<WorkerNpc>();
+            lastTree = hit.collider.GetComponentInParent<ChoppableTree>();
+            lastHitPoint = hit.point;
+            lastHitSomething = true;
         }
     }
 
@@ -58,6 +70,14 @@ public class PlayerInteraction : MonoBehaviour
         // Amire nézünk, az szép lesz, amíg hozzáérünk
         if (lastTouch != null)
             lastTouch.Touch();
+
+        // A kijelölt dolgozó végig szép marad
+        if (selectedWorker != null)
+        {
+            TouchSwap selectedTouch = selectedWorker.GetComponent<TouchSwap>();
+            if (selectedTouch != null)
+                selectedTouch.Touch();
+        }
 
         if (heldItem != null)
         {
@@ -74,6 +94,12 @@ public class PlayerInteraction : MonoBehaviour
             promptText = "[E] Talk";
         else if (door != null)
             promptText = "[E] Open";
+        else if (lastTree != null && selectedWorker != null)
+            promptText = "[E] Chop this tree";
+        else if (lastWorker != null)
+            promptText = "[E] Select worker";
+        else if (selectedWorker != null && lastHitSomething)
+            promptText = "[E] Send worker here";
         else
             promptText = "";
     }
@@ -139,6 +165,20 @@ public class PlayerInteraction : MonoBehaviour
         {
             if (!door.TryOpen(null))
                 ShowHint("The door is locked.", 2f);
+        }
+        else if (lastTree != null && selectedWorker != null)
+        {
+            selectedWorker.ChopTree(lastTree);
+            ShowHint("Chopping.", 1.5f);
+        }
+        else if (lastWorker != null)
+        {
+            selectedWorker = lastWorker;
+            ShowHint("Worker selected.", 1.5f);
+        }
+        else if (selectedWorker != null && lastHitSomething)
+        {
+            selectedWorker.MoveTo(lastHitPoint);
         }
     }
 
