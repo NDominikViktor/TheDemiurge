@@ -34,11 +34,7 @@ public class HutBuilder : MonoBehaviour
 
     IEnumerator Build()
     {
-        // Villanás, glitch és hang az építés kezdetén
-        if (SwapEffect.Instance != null)
-            SwapEffect.Instance.Flash(0.5f);
-        if (GlitchEffect.Instance != null)
-            GlitchEffect.Instance.Trigger(0.6f);
+        // Csak hang: a kunyhót a dolgozó építi, nem a játékos, ezért nincs glitch
         if (GameAudio.Instance != null)
             GameAudio.Instance.PlayDoorOpen();
 
