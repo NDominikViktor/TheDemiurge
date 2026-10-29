@@ -10,6 +10,10 @@ public class HutBuilder : MonoBehaviour
     public string message = "The villagers have a home.";
     public float messageDuration = 6f;
 
+    [Header("New villager")]
+    public WorkerNpc workerPrefab;   // a kunyhó megépülése után ez jelenik meg
+    public Transform spawnPoint;     // a kunyhó elõtt, a NavMesh-en
+
     [Header("Ending")]
     public EndSequence endSequence; // opcionális: a kunyhó után elindítja a végét
 
@@ -55,6 +59,13 @@ public class HutBuilder : MonoBehaviour
         }
 
         hut.transform.localScale = Vector3.one;
+
+        // Új dolgozó érkezik a kunyhóhoz
+        if (workerPrefab != null && spawnPoint != null)
+        {
+            WorkerNpc newWorker = Instantiate(workerPrefab, spawnPoint.position + Vector3.up, Quaternion.identity);
+            newWorker.stockpile = stockpile;
+        }
         messageTimer = messageDuration;
 
         if (endSequence != null)

@@ -9,6 +9,9 @@ public class WorkerNpc : MonoBehaviour
     public Stockpile stockpile;
     public float chopTime = 3f;
 
+    [Header("Selection")]
+    public GameObject selectionMarker; // kis jel a fej fölött, kijelöléskor látszik
+
     private NavMeshAgent agent;
     private Coroutine job;
     private Collider[] colliders;
@@ -25,6 +28,8 @@ public class WorkerNpc : MonoBehaviour
     // Itt kapcsoljuk be, miután megtaláltuk a NavMesh-t a dolgozó közelében.
     void Start()
     {
+        SetSelected(false);
+
         if (NavMesh.SamplePosition(transform.position, out NavMeshHit hit, 10f, NavMesh.AllAreas))
         {
             agent.enabled = true;
@@ -35,6 +40,12 @@ public class WorkerNpc : MonoBehaviour
             Debug.LogError("WorkerNpc: no NavMesh found within 10 m of the worker. " +
                            "Select the Floor and press Bake on its Nav Mesh Surface.");
         }
+    }
+
+    public void SetSelected(bool selected)
+    {
+        if (selectionMarker != null)
+            selectionMarker.SetActive(selected);
     }
 
     // A játékos felveszi a dolgozót: megáll, kicsi lesz, és a kézbe kerül

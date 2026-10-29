@@ -184,7 +184,7 @@ public class PlayerInteraction : MonoBehaviour
         }
         else if (lastWorker != null)
         {
-            selectedWorker = lastWorker;
+            SelectWorker(lastWorker);
             ShowHint("Worker selected.", 1.5f);
         }
         else if (selectedWorker != null && lastHitSomething)
@@ -216,7 +216,7 @@ public class PlayerInteraction : MonoBehaviour
         if (heldItem == null && lastWorker != null)
         {
             heldWorker = lastWorker;
-            selectedWorker = lastWorker;
+            SelectWorker(lastWorker);
             heldWorker.Grab(holdPoint);
 
             if (GameAudio.Instance != null)
@@ -224,6 +224,16 @@ public class PlayerInteraction : MonoBehaviour
             if (GlitchEffect.Instance != null)
                 GlitchEffect.Instance.Trigger(0.25f);
         }
+    }
+
+    // Csak egy dolgozó lehet kijelölve, annak látszik a jele
+    void SelectWorker(WorkerNpc worker)
+    {
+        if (selectedWorker != null && selectedWorker != worker)
+            selectedWorker.SetSelected(false);
+
+        selectedWorker = worker;
+        selectedWorker.SetSelected(true);
     }
 
     void ShowHint(string text, float duration)
