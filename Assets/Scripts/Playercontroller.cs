@@ -16,6 +16,11 @@ public class PlayerController : MonoBehaviour
     private float pitch;            // fel-le nézés szöge
     private float verticalVelocity; // esés sebessége
     private Vector3 startPosition;
+    private bool wasGrounded;
+
+    [Header("Special")]
+    public bool respawnEnabled = true; // ha igaz, leesés után visszarakja a játékost
+    public bool introFlash = false;    // jelenet elején villanás (pl. zuhanós érkezés)
 
     void Start()
     {
@@ -26,6 +31,9 @@ public class PlayerController : MonoBehaviour
             cameraTransform = Camera.main.transform;
 
         LockCursor(true);
+
+        if (introFlash && SwapEffect.Instance != null)
+            SwapEffect.Instance.Flash(1f);
     }
 
     void Update()
@@ -47,7 +55,7 @@ public class PlayerController : MonoBehaviour
     // Ha leesel a pályáról, visszakerülsz a kezdõpontra
     void RespawnIfFallen()
     {
-        if (transform.position.y < -20f)
+        if (respawnEnabled && transform.position.y < -20f)
         {
             controller.enabled = false;
             transform.position = startPosition;
@@ -70,6 +78,12 @@ public class PlayerController : MonoBehaviour
 
     void Move()
     {
+        // Kemény földetérés: nagy sebességgel értünk talajt
+        bool groundedNow = controller.isGrounded;
+        if (groundedNow && !wasGrounded && verticalVelocity < -12f)
+            OnHardLanding();
+        wasGrounded = groundedNow;
+
         Keyboard k = Keyboard.current;
 
         float x = (k.dKey.isPressed ? 1f : 0f) - (k.aKey.isPressed ? 1f : 0f);
@@ -85,6 +99,16 @@ public class PlayerController : MonoBehaviour
 
         move.y = verticalVelocity;
         controller.Move(move * Time.deltaTime);
+    }
+
+    void OnHardLanding()
+    {
+        if (GlitchEffect.Instance != null)
+            GlitchEffect.Instance.Trigger(0.45f);
+        if (SwapEffect.Instance != null)
+            SwapEffect.Instance.Flash(0.6f);
+        if (GameAudio.Instance != null)
+            GameAudio.Instance.PlayDrop();
     }
 
     void LockCursor(bool locked)

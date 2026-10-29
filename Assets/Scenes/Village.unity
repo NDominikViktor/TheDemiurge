@@ -1113,7 +1113,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 965324922387998655, guid: 32037ec3235a1574a89df81ef0cc19fa, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 965324922387998655, guid: 32037ec3235a1574a89df81ef0cc19fa, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1146,6 +1146,10 @@ PrefabInstance:
     - target: {fileID: 965324922387998655, guid: 32037ec3235a1574a89df81ef0cc19fa, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1943094670165342192, guid: 32037ec3235a1574a89df81ef0cc19fa, type: 3}
+      propertyPath: introFlash
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2273276649356561624, guid: 32037ec3235a1574a89df81ef0cc19fa, type: 3}
       propertyPath: m_Layer
