@@ -878,7 +878,7 @@ MonoBehaviour:
   buildDuration: 2.5
   message: The villagers have a home.
   messageDuration: 6
-  endSequence: {fileID: 995289553}
+  endSequence: {fileID: 0}
 --- !u!114 &995289553
 MonoBehaviour:
   m_ObjectHideFlags: 0

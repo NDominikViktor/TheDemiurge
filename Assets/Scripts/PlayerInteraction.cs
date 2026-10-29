@@ -15,6 +15,7 @@ public class PlayerInteraction : MonoBehaviour
     private WorkerNpc lastWorker;
     private ChoppableTree lastTree;
     private WorkerNpc selectedWorker;
+    private WorkerNpc heldWorker;
     private Vector3 lastHitPoint;
     private bool lastHitSomething;
     private GUIStyle textStyle;
@@ -34,7 +35,15 @@ public class PlayerInteraction : MonoBehaviour
         UpdatePrompt();
 
         if (Keyboard.current.eKey.wasPressedThisFrame)
-            Interact();
+        {
+            if (heldWorker != null)
+                ShowHint("Place the worker first.", 2f);
+            else
+                Interact();
+        }
+
+        if (Keyboard.current.fKey.wasPressedThisFrame)
+            GrabOrPlaceWorker();
     }
 
     // Megnézi, mire nézünk (ajtó, tárgy, NPC vagy semmi)
@@ -71,15 +80,17 @@ public class PlayerInteraction : MonoBehaviour
         if (lastTouch != null)
             lastTouch.Touch();
 
-        // A kijelölt dolgozó végig szép marad
-        if (selectedWorker != null)
+        // A kézben tartott dolgozó szép, amint leteszed, visszaesik PS2-re
+        if (heldWorker != null)
         {
-            TouchSwap selectedTouch = selectedWorker.GetComponent<TouchSwap>();
-            if (selectedTouch != null)
-                selectedTouch.Touch();
+            TouchSwap heldTouch = heldWorker.GetComponent<TouchSwap>();
+            if (heldTouch != null)
+                heldTouch.Touch();
         }
 
-        if (heldItem != null)
+        if (heldWorker != null)
+            promptText = "[F] Place worker";
+        else if (heldItem != null)
         {
             if (npc != null)
                 promptText = "[E] Give item";
@@ -97,7 +108,7 @@ public class PlayerInteraction : MonoBehaviour
         else if (lastTree != null && selectedWorker != null)
             promptText = "[E] Chop this tree";
         else if (lastWorker != null)
-            promptText = "[E] Select worker";
+            promptText = "[E] Select worker    [F] Grab";
         else if (selectedWorker != null && lastHitSomething)
             promptText = "[E] Send worker here";
         else
@@ -179,6 +190,39 @@ public class PlayerInteraction : MonoBehaviour
         else if (selectedWorker != null && lastHitSomething)
         {
             selectedWorker.MoveTo(lastHitPoint);
+        }
+    }
+
+    // F: a dolgozó felvétele, illetve letevése
+    void GrabOrPlaceWorker()
+    {
+        GetTarget(out Door door, out PickupItem item, out NpcReceiver npc);
+
+        if (heldWorker != null)
+        {
+            if (lastHitSomething && heldWorker.Release(lastHitPoint))
+            {
+                if (GameAudio.Instance != null)
+                    GameAudio.Instance.PlayDrop();
+                heldWorker = null;
+            }
+            else
+            {
+                ShowHint("Cannot place there.", 1.5f);
+            }
+            return;
+        }
+
+        if (heldItem == null && lastWorker != null)
+        {
+            heldWorker = lastWorker;
+            selectedWorker = lastWorker;
+            heldWorker.Grab(holdPoint);
+
+            if (GameAudio.Instance != null)
+                GameAudio.Instance.PlayPickup();
+            if (GlitchEffect.Instance != null)
+                GlitchEffect.Instance.Trigger(0.25f);
         }
     }
 

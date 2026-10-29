@@ -11,10 +11,14 @@ public class WorkerNpc : MonoBehaviour
 
     private NavMeshAgent agent;
     private Coroutine job;
+    private Collider[] colliders;
+    private Vector3 originalScale;
 
     void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
+        colliders = GetComponentsInChildren<Collider>();
+        originalScale = transform.localScale;
     }
 
     // A Nav Mesh Agent komponens az Inspectorban ki van kapcsolva.
@@ -31,6 +35,42 @@ public class WorkerNpc : MonoBehaviour
             Debug.LogError("WorkerNpc: no NavMesh found within 10 m of the worker. " +
                            "Select the Floor and press Bake on its Nav Mesh Surface.");
         }
+    }
+
+    // A játékos felveszi a dolgozót: megáll, kicsi lesz, és a kézbe kerül
+    public void Grab(Transform holdPoint)
+    {
+        StopJob();
+
+        if (agent.enabled)
+            agent.enabled = false;
+
+        foreach (Collider c in colliders)
+            c.enabled = false;
+
+        transform.SetParent(holdPoint);
+        transform.localPosition = Vector3.zero;
+        transform.localRotation = Quaternion.identity;
+        transform.localScale = originalScale * 0.35f;
+    }
+
+    // Leteszi a megadott pontra. Igaz, ha sikerült (a pont bejárható hely)
+    public bool Release(Vector3 point)
+    {
+        if (!NavMesh.SamplePosition(point, out NavMeshHit hit, 2f, NavMesh.AllAreas))
+            return false;
+
+        transform.SetParent(null);
+        transform.localScale = originalScale;
+        transform.rotation = Quaternion.identity;
+        transform.position = hit.position;
+
+        foreach (Collider c in colliders)
+            c.enabled = true;
+
+        agent.enabled = true;
+        agent.Warp(hit.position);
+        return true;
     }
 
     bool Ready
