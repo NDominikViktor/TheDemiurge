@@ -746,6 +746,7 @@ GameObject:
   - component: {fileID: 995289548}
   - component: {fileID: 995289547}
   - component: {fileID: 995289552}
+  - component: {fileID: 995289553}
   m_Layer: 0
   m_Name: Stockpile
   m_TagString: Untagged
@@ -877,6 +878,27 @@ MonoBehaviour:
   buildDuration: 2.5
   message: The villagers have a home.
   messageDuration: 6
+  endSequence: {fileID: 995289553}
+--- !u!114 &995289553
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 995289546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 968586ce4c15a064eb485d433212b256, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EndSequence
+  lines:
+  - The world cannot hold you.
+  - Thank you for playing.
+  glitchTime: 1.2
+  fadeDuration: 3
+  lineFadeTime: 0.8
+  lineHoldTime: 3
+  nextScene: Title
 --- !u!1 &1057698305
 GameObject:
   m_ObjectHideFlags: 0

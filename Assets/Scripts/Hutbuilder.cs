@@ -10,6 +10,9 @@ public class HutBuilder : MonoBehaviour
     public string message = "The villagers have a home.";
     public float messageDuration = 6f;
 
+    [Header("Ending")]
+    public EndSequence endSequence; // opcionális: a kunyhó után elindítja a végét
+
     private bool built;
     private float messageTimer;
     private GUIStyle messageStyle;
@@ -53,6 +56,9 @@ public class HutBuilder : MonoBehaviour
 
         hut.transform.localScale = Vector3.one;
         messageTimer = messageDuration;
+
+        if (endSequence != null)
+            endSequence.Begin(messageDuration);
     }
 
     void OnGUI()
