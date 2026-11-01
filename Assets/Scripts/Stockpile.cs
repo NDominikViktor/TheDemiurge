@@ -13,6 +13,17 @@ public class Stockpile : MonoBehaviour
         wood += amount;
     }
 
+    // Étel elfogyasztása: igaz, ha volt elég
+    public bool TakeFood(int amount)
+    {
+        if (food >= amount)
+        {
+            food -= amount;
+            return true;
+        }
+        return false;
+    }
+
     public void Add(ResourceType type, int amount)
     {
         if (type == ResourceType.Food)

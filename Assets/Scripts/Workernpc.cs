@@ -9,6 +9,9 @@ public class WorkerNpc : MonoBehaviour
     public Stockpile stockpile;
     public float chopTime = 3f;
 
+    [Header("Hunger")]
+    public float mealInterval = 45f;   // ennyi idõnként kell enni
+
     [Header("Selection")]
     public GameObject selectionMarker; // kis jel a fej fölött, kijelöléskor látszik
 
@@ -16,6 +19,11 @@ public class WorkerNpc : MonoBehaviour
     private Coroutine job;
     private Collider[] colliders;
     private Vector3 originalScale;
+    private float baseSpeed = 3.5f;
+    private float mealTimer;
+    private GUIStyle hungerStyle;
+
+    public bool IsHungry { get; private set; }
 
     void Awake()
     {
@@ -34,12 +42,62 @@ public class WorkerNpc : MonoBehaviour
         {
             agent.enabled = true;
             agent.Warp(hit.position);
+            baseSpeed = agent.speed;
+            mealTimer = mealInterval;
         }
         else
         {
             Debug.LogError("WorkerNpc: no NavMesh found within 10 m of the worker. " +
                            "Select the Floor and press Bake on its Nav Mesh Surface.");
         }
+    }
+
+    void Update()
+    {
+        if (stockpile == null || !Ready)
+            return;
+
+        // Idõnként eszik a raktárból, ha nincs étel, éhes lesz és lassabb
+        mealTimer -= Time.deltaTime;
+        if (mealTimer > 0f)
+            return;
+
+        if (stockpile.TakeFood(1))
+        {
+            IsHungry = false;
+            agent.speed = baseSpeed;
+            mealTimer = mealInterval;
+        }
+        else
+        {
+            IsHungry = true;
+            agent.speed = baseSpeed * 0.4f;
+            mealTimer = 1f; // másodpercenként újra megpróbál enni
+        }
+    }
+
+    void OnGUI()
+    {
+        if (!IsHungry)
+            return;
+
+        Camera cam = Camera.main;
+        if (cam == null)
+            return;
+
+        Vector3 p = cam.WorldToScreenPoint(transform.position + Vector3.up * 2.2f);
+        if (p.z <= 0f)
+            return;
+
+        if (hungerStyle == null)
+        {
+            hungerStyle = new GUIStyle(GUI.skin.label);
+            hungerStyle.fontSize = 20;
+            hungerStyle.alignment = TextAnchor.MiddleCenter;
+            hungerStyle.normal.textColor = new Color(1f, 0.35f, 0.3f);
+        }
+
+        GUI.Label(new Rect(p.x - 60f, Screen.height - p.y - 15f, 120f, 30f), "Hungry", hungerStyle);
     }
 
     public void SetSelected(bool selected)
@@ -138,7 +196,7 @@ public class WorkerNpc : MonoBehaviour
             yield return WaitUntilArrived();
 
             // Vág
-            yield return new WaitForSeconds(tree.workTime);
+            yield return new WaitForSeconds(tree.workTime * (IsHungry ? 2f : 1f));
             if (!tree.TakeWood())
                 break;
 

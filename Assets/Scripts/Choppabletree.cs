@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public enum ResourceType
@@ -14,6 +15,20 @@ public class ChoppableTree : MonoBehaviour
     public int woodAmount = 3;   // mennyit lehet belõle begyûjteni (a régi név marad, hogy a meglévõ fák értéke ne vesszen el)
     public float workTime = 3f;  // mennyi ideig tart egy darabot begyûjteni
 
+    [Header("Regrow")]
+    public float regrowTime = 0f; // 0 = soha nem nõ vissza (pl. fa), egyébként ennyi mp után újra megtelik (pl. bokor)
+
+    private int maxAmount;
+    private Renderer[] renderers;
+    private Collider[] colliders;
+
+    void Awake()
+    {
+        maxAmount = woodAmount;
+        renderers = GetComponentsInChildren<Renderer>();
+        colliders = GetComponentsInChildren<Collider>();
+    }
+
     public bool HasWood
     {
         get { return woodAmount > 0; }
@@ -27,10 +42,31 @@ public class ChoppableTree : MonoBehaviour
 
         woodAmount--;
 
-        // Ha elfogyott, eltûnik
         if (woodAmount <= 0)
-            gameObject.SetActive(false);
+        {
+            if (regrowTime > 0f)
+                StartCoroutine(Regrow());
+            else
+                gameObject.SetActive(false);
+        }
 
         return true;
+    }
+
+    // Eltûnik, majd egy idõ után visszanõ
+    IEnumerator Regrow()
+    {
+        SetVisible(false);
+        yield return new WaitForSeconds(regrowTime);
+        woodAmount = maxAmount;
+        SetVisible(true);
+    }
+
+    void SetVisible(bool visible)
+    {
+        foreach (Renderer r in renderers)
+            r.enabled = visible;
+        foreach (Collider c in colliders)
+            c.enabled = visible;
     }
 }
