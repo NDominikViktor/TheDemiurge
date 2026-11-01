@@ -138,7 +138,7 @@ public class WorkerNpc : MonoBehaviour
             yield return WaitUntilArrived();
 
             // Vág
-            yield return new WaitForSeconds(chopTime);
+            yield return new WaitForSeconds(tree.workTime);
             if (!tree.TakeWood())
                 break;
 
@@ -147,7 +147,7 @@ public class WorkerNpc : MonoBehaviour
                 break;
             yield return WaitUntilArrived();
 
-            stockpile.Add(1);
+            stockpile.Add(tree.resourceType, 1);
         }
 
         job = null;

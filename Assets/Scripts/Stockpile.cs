@@ -3,6 +3,7 @@ using UnityEngine;
 public class Stockpile : MonoBehaviour
 {
     public int wood;
+    public int food;
     public int goal = 10;
 
     private GUIStyle style;
@@ -10,6 +11,14 @@ public class Stockpile : MonoBehaviour
     public void Add(int amount)
     {
         wood += amount;
+    }
+
+    public void Add(ResourceType type, int amount)
+    {
+        if (type == ResourceType.Food)
+            food += amount;
+        else
+            wood += amount;
     }
 
     void OnGUI()
@@ -26,5 +35,6 @@ public class Stockpile : MonoBehaviour
             text += "  - enough!";
 
         GUI.Label(new Rect(20, 20, 500, 40), text, style);
+        GUI.Label(new Rect(20, 60, 500, 40), "Food: " + food, style);
     }
 }

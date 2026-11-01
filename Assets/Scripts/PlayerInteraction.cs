@@ -106,7 +106,7 @@ public class PlayerInteraction : MonoBehaviour
         else if (door != null)
             promptText = "[E] Open";
         else if (lastTree != null && selectedWorker != null)
-            promptText = "[E] Chop this tree";
+            promptText = lastTree.resourceType == ResourceType.Food ? "[E] Gather food" : "[E] Chop this tree";
         else if (lastWorker != null)
             promptText = "[E] Select worker    [F] Grab";
         else if (selectedWorker != null && lastHitSomething)
