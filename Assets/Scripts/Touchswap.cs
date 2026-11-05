@@ -4,9 +4,19 @@ using UnityEngine;
 // amint elfordul, visszaesik PS2 kinézetre.
 public class TouchSwap : MonoBehaviour
 {
-    [Header("Materials")]
-    public Material cheapMaterial; // PS2 look
-    public Material niceMaterial;  // detailed look while touched
+    [System.Serializable]
+    public class MaterialPair
+    {
+        public Material cheap; // PS2 look
+        public Material nice;  // detailed look while touched
+    }
+
+    [Header("Simple: one material for the whole object")]
+    public Material cheapMaterial;
+    public Material niceMaterial;
+
+    [Header("Advanced: several materials (e.g. trunk + leaves)")]
+    public MaterialPair[] pairs;
 
     [Header("Timing")]
     public float lingerTime = 0.7f; // mennyi ideig marad szép, miután elfordulsz
@@ -17,7 +27,7 @@ public class TouchSwap : MonoBehaviour
 
     void Awake()
     {
-        renderers = GetComponentsInChildren<Renderer>();
+        renderers = GetComponentsInChildren<Renderer>(true);
         Apply(false);
     }
 
@@ -42,6 +52,32 @@ public class TouchSwap : MonoBehaviour
     void Apply(bool nice)
     {
         isNice = nice;
+
+        // Több anyagos mód: anyagpáronként cserél
+        if (pairs != null && pairs.Length > 0)
+        {
+            foreach (Renderer r in renderers)
+            {
+                Material[] mats = r.sharedMaterials;
+                for (int i = 0; i < mats.Length; i++)
+                {
+                    foreach (MaterialPair pair in pairs)
+                    {
+                        if (pair.cheap == null || pair.nice == null)
+                            continue;
+
+                        if (nice && mats[i] == pair.cheap)
+                            mats[i] = pair.nice;
+                        else if (!nice && mats[i] == pair.nice)
+                            mats[i] = pair.cheap;
+                    }
+                }
+                r.sharedMaterials = mats;
+            }
+            return;
+        }
+
+        // Egyszerû mód: az egész objektum egy anyagot kap
         Material mat = nice ? niceMaterial : cheapMaterial;
         if (mat == null)
             return;
