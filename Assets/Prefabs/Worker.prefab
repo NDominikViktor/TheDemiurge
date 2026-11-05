@@ -244,6 +244,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WorkerNpc
   stockpile: {fileID: 0}
   chopTime: 3
+  mealInterval: 45
   selectionMarker: {fileID: 4068570442238803463}
 --- !u!114 &3751063272899973074
 MonoBehaviour:
@@ -259,4 +260,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TouchSwap
   cheapMaterial: {fileID: 2100000, guid: 4cd97a1acb4d0194f92bf93dda01d50b, type: 2}
   niceMaterial: {fileID: 2100000, guid: 5d1c02b5e18a13e49af1cb9489254722, type: 2}
+  pairs:
+  - cheap: {fileID: 2100000, guid: 4cd97a1acb4d0194f92bf93dda01d50b, type: 2}
+    nice: {fileID: 2100000, guid: 5d1c02b5e18a13e49af1cb9489254722, type: 2}
   lingerTime: 0.7

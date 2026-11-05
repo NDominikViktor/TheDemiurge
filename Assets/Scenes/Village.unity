@@ -1350,6 +1350,59 @@ MonoBehaviour:
   - cheap: {fileID: 2100000, guid: cc2f3b251f1ee64499857e2fca1ba845, type: 2}
     nice: {fileID: 2100000, guid: a62a1dae42224d04dbd98847e2408487, type: 2}
   lingerTime: 0.7
+--- !u!1 &963377988
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 963377990}
+  - component: {fileID: 963377989}
+  m_Layer: 0
+  m_Name: Tips
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &963377989
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 963377988}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88d03ae289033184ea56a81fefbe12f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TipOverlay
+  tips:
+  - Look at a worker and press E to select it.
+  - Look at a tree or a bush and press E to send the worker to work.
+  - Press F to pick a worker up, and F again to put it down.
+  - Wood builds a hut. Food keeps your workers fed.
+  startDelay: 3
+  tipDuration: 5
+  fadeTime: 0.6
+  legend: E - select / interact      F - grab / place      Esc - release mouse
+--- !u!4 &963377990
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 963377988}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.01955, y: 0, z: 2.19908}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &967052554
 GameObject:
   m_ObjectHideFlags: 0
@@ -3755,10 +3808,6 @@ PrefabInstance:
       propertyPath: stockpile
       value: 
       objectReference: {fileID: 995289547}
-    - target: {fileID: 8055814136803179846, guid: 73e0f0b1810e09f49b952cb6cb84e356, type: 3}
-      propertyPath: mealInterval
-      value: 45
-      objectReference: {fileID: 0}
     - target: {fileID: 9120003946064160527, guid: 73e0f0b1810e09f49b952cb6cb84e356, type: 3}
       propertyPath: m_Name
       value: Worker
@@ -3789,3 +3838,4 @@ SceneRoots:
   - {fileID: 435594389}
   - {fileID: 1030576231}
   - {fileID: 1085752121}
+  - {fileID: 963377990}
