@@ -41,9 +41,7 @@ public class Stockpile : MonoBehaviour
             style.normal.textColor = Color.white;
         }
 
-        string text = "Wood: " + wood + " / " + goal;
-        if (wood >= goal)
-            text += "  - enough!";
+        string text = "Wood: " + wood;
 
         GUI.Label(new Rect(20, 20, 500, 40), text, style);
         GUI.Label(new Rect(20, 60, 500, 40), "Food: " + food, style);
