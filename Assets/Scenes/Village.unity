@@ -246,6 +246,64 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
+--- !u!1 &210012319
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 210012321}
+  - component: {fileID: 210012320}
+  m_Layer: 0
+  m_Name: GodPowers
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &210012320
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 210012319}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a2c4e0347af1f844bccd217cb6a2325, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GodPowers
+  cameraTransform: {fileID: 1373878922}
+  sun: {fileID: 203844588}
+  treePrefab: {fileID: 1624718210857462739, guid: f128de4e48a982c4985d6d71fd3bc58e, type: 3}
+  plantRange: 15
+  plantCooldown: 3
+  maxTrees: 25
+  growTime: 3
+  transitionTime: 3
+  nightSunIntensity: 0.08
+  nightSunColor: {r: 0.45, g: 0.55, b: 1, a: 1}
+  nightAmbient: 0.15
+  nightFogColor: {r: 0.02, g: 0.03, b: 0.08, a: 1}
+  rainDuration: 60
+  rainLoop: {fileID: 8300000, guid: 9e3b29c3011733d49b759b22b3137996, type: 3}
+--- !u!4 &210012321
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 210012319}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.01955, y: 0, z: 2.19908}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &274478359
 GameObject:
   m_ObjectHideFlags: 0
@@ -2615,6 +2673,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 32037ec3235a1574a89df81ef0cc19fa, type: 3}
+--- !u!4 &1373878922 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2788164667239699261, guid: 32037ec3235a1574a89df81ef0cc19fa, type: 3}
+  m_PrefabInstance: {fileID: 1373878921}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1375309913
 GameObject:
   m_ObjectHideFlags: 0
@@ -3839,3 +3902,4 @@ SceneRoots:
   - {fileID: 1030576231}
   - {fileID: 1085752121}
   - {fileID: 963377990}
+  - {fileID: 210012321}

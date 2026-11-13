@@ -57,7 +57,13 @@ public class ChoppableTree : MonoBehaviour
     IEnumerator Regrow()
     {
         SetVisible(false);
-        yield return new WaitForSeconds(regrowTime);
+        // Esõben háromszor gyorsabban nõ vissza
+        float waited = 0f;
+        while (waited < regrowTime)
+        {
+            waited += Time.deltaTime * (GodPowers.IsRaining ? 3f : 1f);
+            yield return null;
+        }
         woodAmount = maxAmount;
         SetVisible(true);
     }
