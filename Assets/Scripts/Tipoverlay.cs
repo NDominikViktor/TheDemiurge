@@ -17,7 +17,7 @@ public class TipOverlay : MonoBehaviour
     public float fadeTime = 0.6f;
 
     [TextArea]
-    public string legend = "E - select / interact      F - grab / place      Esc - release mouse";
+    public string legend = "E - select / interact      F - grab / place      Esc - pause";
 
     private GUIStyle tipStyle;
     private GUIStyle legendStyle;

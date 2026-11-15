@@ -75,6 +75,10 @@ public class GodPowers : MonoBehaviour
 
     void Update()
     {
+        // Szünetben nincs képesség
+        if (Time.timeScale == 0f)
+            return;
+
         if (Keyboard.current.qKey.wasPressedThisFrame)
             TryPlantTree();
         if (Keyboard.current.nKey.wasPressedThisFrame)

@@ -375,6 +375,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TouchSwap
   cheapMaterial: {fileID: 2100000, guid: 75859026219e0674891348cb3e8d7487, type: 2}
   niceMaterial: {fileID: 2100000, guid: 3eaeb4d0230e1b84b89cfe3c1a38dabc, type: 2}
+  pairs: []
   lingerTime: 0.7
 --- !u!1 &51343638
 GameObject:
@@ -1217,6 +1218,8 @@ MonoBehaviour:
   gravity: -20
   mouseSensitivity: 0.1
   cameraTransform: {fileID: 0}
+  respawnEnabled: 1
+  introFlash: 0
 --- !u!143 &346571841
 CharacterController:
   m_ObjectHideFlags: 0
@@ -1564,6 +1567,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TouchSwap
   cheapMaterial: {fileID: 2100000, guid: 75859026219e0674891348cb3e8d7487, type: 2}
   niceMaterial: {fileID: 2100000, guid: 3eaeb4d0230e1b84b89cfe3c1a38dabc, type: 2}
+  pairs: []
   lingerTime: 0.7
 --- !u!1 &678766418
 GameObject:
@@ -1720,7 +1724,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PickupItem
   itemId: Item
   heldMessage: 
-  cheapMaterial: {fileID: 2100000, guid: e8d5aba5b01b4ae4b8cc69bb945b4507, type: 2}
+  cheapMaterial: {fileID: 2100000, guid: 2c381bad72c8eb948a62c1d0ecf37bbd, type: 2}
   niceMaterial: {fileID: 2100000, guid: a234742f382c360439d933ca5234ecb1, type: 2}
   popAmount: 0.3
   popDuration: 0.25
@@ -2528,6 +2532,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TouchSwap
   cheapMaterial: {fileID: 2100000, guid: 4cd97a1acb4d0194f92bf93dda01d50b, type: 2}
   niceMaterial: {fileID: 2100000, guid: 5d1c02b5e18a13e49af1cb9489254722, type: 2}
+  pairs: []
   lingerTime: 0.7
 --- !u!1 &1026664421
 GameObject:
@@ -3536,6 +3541,51 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1649592031
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1649592033}
+  - component: {fileID: 1649592032}
+  m_Layer: 0
+  m_Name: PauseMenu
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1649592032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1649592031}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 910521eae16b3e1419ce4b2c8816f354, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
+  titleScene: Title
+--- !u!4 &1649592033
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1649592031}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.01955, y: 0, z: 2.19908}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1650212436
 GameObject:
   m_ObjectHideFlags: 0
@@ -3615,6 +3665,8 @@ MonoBehaviour:
   gravity: -20
   mouseSensitivity: 0.1
   cameraTransform: {fileID: 0}
+  respawnEnabled: 1
+  introFlash: 0
 --- !u!114 &1650212440
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3960,6 +4012,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TouchSwap
   cheapMaterial: {fileID: 2100000, guid: 75859026219e0674891348cb3e8d7487, type: 2}
   niceMaterial: {fileID: 2100000, guid: 3eaeb4d0230e1b84b89cfe3c1a38dabc, type: 2}
+  pairs: []
   lingerTime: 0.7
 --- !u!1 &1793590411
 GameObject:
@@ -3994,6 +4047,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneLoader
   sceneName: Village
+  fallThrough: 1
+  glitchDuration: 1.8
+  fallTime: 2.2
   delay: 1.2
 --- !u!65 &1793590413
 BoxCollider:
@@ -4509,3 +4565,4 @@ SceneRoots:
   - {fileID: 467656701}
   - {fileID: 1411245775}
   - {fileID: 1793590416}
+  - {fileID: 1649592033}

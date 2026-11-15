@@ -38,13 +38,11 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        // Esc: egér felszabadítása, kattintás: visszazárás
-        if (Keyboard.current.escapeKey.wasPressedThisFrame)
-            LockCursor(false);
-        if (Mouse.current.leftButton.wasPressedThisFrame && Cursor.lockState != CursorLockMode.Locked)
+        // Kattintásra visszazáródik az egér (a szünetet a PauseMenu kezeli)
+        if (Time.timeScale != 0f && Mouse.current.leftButton.wasPressedThisFrame && Cursor.lockState != CursorLockMode.Locked)
             LockCursor(true);
 
-        if (Cursor.lockState != CursorLockMode.Locked)
+        if (Time.timeScale == 0f || Cursor.lockState != CursorLockMode.Locked)
             return;
 
         Look();

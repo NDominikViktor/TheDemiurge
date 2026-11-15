@@ -29,6 +29,10 @@ public class PlayerInteraction : MonoBehaviour
 
     void Update()
     {
+        // Szünetben nincs interakció
+        if (Time.timeScale == 0f)
+            return;
+
         if (hintTimer > 0f)
             hintTimer -= Time.deltaTime;
 
