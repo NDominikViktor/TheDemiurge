@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -15,6 +16,12 @@ public class PickupItem : MonoBehaviour
     public Material cheapMaterial; // PS2 look, when lying in the world
     public Material niceMaterial;  // detailed look, when held
 
+    [Header("Model while held (optional)")]
+    public GameObject heldModel;   // az igazi modell, ez jelenik meg a kezedben
+    public float heldScale = 0.4f; // a modell leghosszabb oldala a kézben (méter)
+    public Vector3 heldEuler = Vector3.zero;
+    public Vector3 heldOffset = Vector3.zero;
+
     [Header("Pop effect")]
     public float popAmount = 0.3f;
     public float popDuration = 0.25f;
@@ -30,9 +37,37 @@ public class PickupItem : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
-        colliders = GetComponentsInChildren<Collider>();
-        renderers = GetComponentsInChildren<Renderer>();
         originalScale = transform.localScale;
+
+        if (heldModel != null && !heldModel.scene.IsValid())
+        {
+            Debug.LogError("PickupItem on '" + name + "': Held Model is a Project asset, not an object in the scene. " +
+                           "Drag the model from the Hierarchy (it must be a child of this object), not from the Project window.");
+        }
+
+        // A kézben tartott modell elemei nem tartoznak a földön látható alakhoz
+        List<Renderer> baseRenderers = new List<Renderer>();
+        foreach (Renderer r in GetComponentsInChildren<Renderer>(true))
+        {
+            if (heldModel == null || !r.transform.IsChildOf(heldModel.transform))
+                baseRenderers.Add(r);
+        }
+        renderers = baseRenderers.ToArray();
+
+        List<Collider> baseColliders = new List<Collider>();
+        foreach (Collider c in GetComponentsInChildren<Collider>(true))
+        {
+            if (heldModel == null || !c.transform.IsChildOf(heldModel.transform))
+                baseColliders.Add(c);
+        }
+        colliders = baseColliders.ToArray();
+
+        if (heldModel != null)
+        {
+            foreach (Collider c in heldModel.GetComponentsInChildren<Collider>(true))
+                c.enabled = false;
+            heldModel.SetActive(false);
+        }
 
         SetMaterial(cheapMaterial);
     }
@@ -49,6 +84,7 @@ public class PickupItem : MonoBehaviour
         transform.localRotation = Quaternion.identity;
 
         SetMaterial(niceMaterial);
+        ShowHeldModel(true);
         PlayEffect(0.8f);
 
         if (GameAudio.Instance != null)
@@ -64,10 +100,65 @@ public class PickupItem : MonoBehaviour
         rb.isKinematic = false;
 
         SetMaterial(cheapMaterial);
+        ShowHeldModel(false);
         PlayEffect(0.4f);
 
         if (GameAudio.Instance != null)
             GameAudio.Instance.PlayDrop();
+    }
+
+    // Kézben az igazi modell látszik, a földön a PS2-es alak
+    void ShowHeldModel(bool show)
+    {
+        if (heldModel == null)
+            return;
+
+        foreach (Renderer r in renderers)
+            r.enabled = !show;
+
+        if (show)
+        {
+            heldModel.SetActive(true);
+
+            Transform t = heldModel.transform;
+            t.localScale = Vector3.one;
+            t.localRotation = Quaternion.Euler(heldEuler);
+
+            Renderer[] modelRenderers = heldModel.GetComponentsInChildren<Renderer>();
+            if (modelRenderers.Length > 0)
+            {
+                // 1. A modell leghosszabb oldala pontosan heldScale méter legyen
+                Bounds b = GetBounds(modelRenderers);
+                float largest = Mathf.Max(b.size.x, Mathf.Max(b.size.y, b.size.z));
+                if (largest > 0.0001f)
+                    t.localScale = t.localScale * (heldScale / largest);
+
+                // 2. A modell közepe a kéz pontjára (és az eltolásra) kerül
+                b = GetBounds(modelRenderers);
+                t.position += (transform.position + heldOffset) - b.center;
+
+                // DEBUG: remove once the held model looks right
+                Debug.Log("Held model '" + heldModel.name + "': renderers=" + modelRenderers.Length +
+                          ", size=" + GetBounds(modelRenderers).size + ", worldPos=" + t.position);
+            }
+            else
+            {
+                Debug.LogWarning("Held model '" + heldModel.name + "' has no renderers (nothing to show).");
+            }
+        }
+        else
+        {
+            heldModel.SetActive(false);
+        }
+    }
+
+
+    Bounds GetBounds(Renderer[] rs)
+    {
+        Bounds b = rs[0].bounds;
+        for (int i = 1; i < rs.Length; i++)
+            b.Encapsulate(rs[i].bounds);
+        return b;
     }
 
     void PlayEffect(float flashStrength)
