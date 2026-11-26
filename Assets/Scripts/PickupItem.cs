@@ -21,6 +21,7 @@ public class PickupItem : MonoBehaviour
     public float heldScale = 0.4f; // a modell leghosszabb oldala a kézben (méter)
     public Vector3 heldEuler = Vector3.zero;
     public Vector3 heldOffset = Vector3.zero;
+    public bool tuneLive;          // hangoláshoz: Play közben azonnal frissíti a kéz beállításait
 
     [Header("Pop effect")]
     public float popAmount = 0.3f;
@@ -33,6 +34,7 @@ public class PickupItem : MonoBehaviour
     private Collider[] colliders;
     private Renderer[] renderers;
     private Vector3 originalScale;
+    private bool isHeld;
 
     void Awake()
     {
@@ -83,6 +85,7 @@ public class PickupItem : MonoBehaviour
         transform.localPosition = Vector3.zero;
         transform.localRotation = Quaternion.identity;
 
+        isHeld = true;
         SetMaterial(niceMaterial);
         ShowHeldModel(true);
         PlayEffect(0.8f);
@@ -99,6 +102,7 @@ public class PickupItem : MonoBehaviour
             c.enabled = true;
         rb.isKinematic = false;
 
+        isHeld = false;
         SetMaterial(cheapMaterial);
         ShowHeldModel(false);
         PlayEffect(0.4f);
@@ -108,7 +112,14 @@ public class PickupItem : MonoBehaviour
     }
 
     // Kézben az igazi modell látszik, a földön a PS2-es alak
-    void ShowHeldModel(bool show)
+    void Update()
+    {
+        // Hangolás: a kézben tartott modell minden képkockán újraigazodik
+        if (tuneLive && isHeld && heldModel != null)
+            ShowHeldModel(true, false);
+    }
+
+    void ShowHeldModel(bool show, bool log = true)
     {
         if (heldModel == null)
             return;
@@ -136,10 +147,6 @@ public class PickupItem : MonoBehaviour
                 // 2. A modell közepe a kéz pontjára (és az eltolásra) kerül
                 b = GetBounds(modelRenderers);
                 t.position += (transform.position + heldOffset) - b.center;
-
-                // DEBUG: remove once the held model looks right
-                Debug.Log("Held model '" + heldModel.name + "': renderers=" + modelRenderers.Length +
-                          ", size=" + GetBounds(modelRenderers).size + ", worldPos=" + t.position);
             }
             else
             {

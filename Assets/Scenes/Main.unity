@@ -533,8 +533,9 @@ MonoBehaviour:
   niceMaterial: {fileID: 2100000, guid: e532be70c42f1e7489aa124e9e502d96, type: 2}
   heldModel: {fileID: 1078915302}
   heldScale: 0.4
-  heldEuler: {x: 0, y: 0, z: 0}
+  heldEuler: {x: 0, y: 180, z: 0}
   heldOffset: {x: 0, y: 0, z: 0}
+  tuneLive: 0
   popAmount: 0.3
   popDuration: 0.25
 --- !u!54 &116042044
@@ -811,6 +812,7 @@ MonoBehaviour:
   heldScale: 0.4
   heldEuler: {x: 0, y: 0, z: 0}
   heldOffset: {x: 0, y: 0, z: 0}
+  tuneLive: 0
   popAmount: 0.3
   popDuration: 0.25
 --- !u!54 &286533746
@@ -1894,6 +1896,7 @@ MonoBehaviour:
   heldScale: 0.35
   heldEuler: {x: 0, y: 0, z: 0}
   heldOffset: {x: 0, y: 0, z: 0}
+  tuneLive: 0
   popAmount: 0.05
   popDuration: 0.3
 --- !u!1 &807309706
@@ -2568,6 +2571,7 @@ MonoBehaviour:
   heldScale: 0.4
   heldEuler: {x: 0, y: 0, z: 0}
   heldOffset: {x: 0, y: 0, z: 0}
+  tuneLive: 0
   popAmount: 0.3
   popDuration: 0.25
 --- !u!54 &1013372922
@@ -3252,6 +3256,7 @@ MonoBehaviour:
   heldScale: 0.4
   heldEuler: {x: 0, y: 0, z: 0}
   heldOffset: {x: 0, y: 0, z: 0}
+  tuneLive: 0
   popAmount: 0.3
   popDuration: 0.25
 --- !u!54 &1189666216
@@ -3670,6 +3675,7 @@ MonoBehaviour:
   heldScale: 0.4
   heldEuler: {x: 0, y: 0, z: 0}
   heldOffset: {x: 0, y: 0, z: 0}
+  tuneLive: 0
   popAmount: 0.3
   popDuration: 0.25
 --- !u!54 &1401975735
@@ -3884,6 +3890,7 @@ MonoBehaviour:
   heldScale: 0.4
   heldEuler: {x: 0, y: 0, z: 0}
   heldOffset: {x: 0, y: 0, z: 0}
+  tuneLive: 0
   popAmount: 0.3
   popDuration: 0.25
 --- !u!54 &1524525844
@@ -4217,6 +4224,7 @@ MonoBehaviour:
   heldScale: 0.4
   heldEuler: {x: 0, y: 0, z: 0}
   heldOffset: {x: 0, y: 0, z: 0}
+  tuneLive: 0
   popAmount: 0.3
   popDuration: 0.25
 --- !u!54 &1674873273
@@ -4772,6 +4780,7 @@ MonoBehaviour:
   heldScale: 0.4
   heldEuler: {x: 0, y: 0, z: 0}
   heldOffset: {x: 0, y: 0, z: 0}
+  tuneLive: 0
   popAmount: 0.3
   popDuration: 0.25
 --- !u!54 &2029008302

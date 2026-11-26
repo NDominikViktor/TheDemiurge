@@ -24,6 +24,15 @@ public class WorkerNpc : MonoBehaviour
     private GUIStyle hungerStyle;
 
     public bool IsHungry { get; private set; }
+    public bool IsWorking { get; private set; }     // éppen vág / szed
+    public bool IsCarrying { get; private set; }    // visz valamit a raktárba
+    public ResourceType CarryType { get; private set; }
+
+    // Az éppen aktuális mozgási sebesség (az animációhoz)
+    public float Speed
+    {
+        get { return agent != null && agent.enabled && agent.isOnNavMesh ? agent.velocity.magnitude : 0f; }
+    }
 
     void Awake()
     {
@@ -171,6 +180,8 @@ public class WorkerNpc : MonoBehaviour
             StopCoroutine(job);
             job = null;
         }
+        IsWorking = false;
+        IsCarrying = false;
     }
 
     bool SetDestination(Vector3 point)
@@ -195,10 +206,16 @@ public class WorkerNpc : MonoBehaviour
                 break;
             yield return WaitUntilArrived();
 
-            // Vág
+            // Vág (a fa felé fordulva)
+            FaceTowards(tree.transform.position);
+            IsWorking = true;
             yield return new WaitForSeconds(tree.workTime * (IsHungry ? 2f : 1f));
+            IsWorking = false;
             if (!tree.TakeWood())
                 break;
+
+            IsCarrying = true;
+            CarryType = tree.resourceType;
 
             // Viszi a raktárba
             if (!SetDestination(stockpile.transform.position))
@@ -206,9 +223,20 @@ public class WorkerNpc : MonoBehaviour
             yield return WaitUntilArrived();
 
             stockpile.Add(tree.resourceType, 1);
+            IsCarrying = false;
         }
 
+        IsWorking = false;
+        IsCarrying = false;
         job = null;
+    }
+
+    void FaceTowards(Vector3 target)
+    {
+        Vector3 dir = target - transform.position;
+        dir.y = 0f;
+        if (dir.sqrMagnitude > 0.01f)
+            transform.rotation = Quaternion.LookRotation(dir);
     }
 
     IEnumerator WaitUntilArrived()

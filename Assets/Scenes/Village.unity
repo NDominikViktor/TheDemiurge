@@ -1869,18 +1869,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 3751063272899973074, guid: 73e0f0b1810e09f49b952cb6cb84e356, type: 3}
-      propertyPath: autoFromModel
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3751063272899973074, guid: 73e0f0b1810e09f49b952cb6cb84e356, type: 3}
-      propertyPath: pairs.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3751063272899973074, guid: 73e0f0b1810e09f49b952cb6cb84e356, type: 3}
-      propertyPath: ignoreRenderers.Array.size
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 5597240258569803247, guid: 73e0f0b1810e09f49b952cb6cb84e356, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3
