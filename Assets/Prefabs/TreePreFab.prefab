@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6706231885641013501}
   - component: {fileID: 6003053147009856682}
   - component: {fileID: 1419774542782024353}
+  - component: {fileID: 4795413371575939157}
   m_Layer: 0
   m_Name: TreePreFab
   m_TagString: Untagged
@@ -112,6 +113,22 @@ CapsuleCollider:
   m_Height: 2.4
   m_Direction: 1
   m_Center: {x: 0, y: 1.2, z: 0}
+--- !u!114 &4795413371575939157
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1624718210857462739}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19bef53e45370b49b525c0a9f83c9b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ModelFitter
+  model: {fileID: 5092832312068296389}
+  targetHeight: 3
+  groundOffset: 0
+  fitOnAwake: 1
 --- !u!1001 &4694960264293591342
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -122,27 +139,27 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 3ee8e4bf24fc0ba43bb529b95d26583a, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.8380052
+      value: 1.7226046
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3ee8e4bf24fc0ba43bb529b95d26583a, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.8380052
+      value: 1.7226046
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3ee8e4bf24fc0ba43bb529b95d26583a, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.8380052
+      value: 1.7226046
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3ee8e4bf24fc0ba43bb529b95d26583a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.4934
+      value: -0.035354137
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3ee8e4bf24fc0ba43bb529b95d26583a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.31493
+      value: 2.1473439
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3ee8e4bf24fc0ba43bb529b95d26583a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.8899
+      value: -0.08437538
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 3ee8e4bf24fc0ba43bb529b95d26583a, type: 3}
       propertyPath: m_LocalRotation.w
@@ -179,34 +196,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 3ee8e4bf24fc0ba43bb529b95d26583a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 8642508997742956610}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3ee8e4bf24fc0ba43bb529b95d26583a, type: 3}
 --- !u!4 &5092832312068296389 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3ee8e4bf24fc0ba43bb529b95d26583a, type: 3}
   m_PrefabInstance: {fileID: 4694960264293591342}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &5613368245454509183 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 3ee8e4bf24fc0ba43bb529b95d26583a, type: 3}
-  m_PrefabInstance: {fileID: 4694960264293591342}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &8642508997742956610
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5613368245454509183}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e19bef53e45370b49b525c0a9f83c9b0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ModelFitter
-  model: {fileID: 0}
-  targetHeight: 3
-  groundOffset: 0
-  fitOnAwake: 1

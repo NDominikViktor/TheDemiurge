@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 5505507043661361086}
   - component: {fileID: 1783652316949839073}
   m_Layer: 0
-  m_Name: Bush
+  m_Name: BushPreFab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

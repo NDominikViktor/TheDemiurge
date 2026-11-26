@@ -40,11 +40,58 @@ public class ModelFitter : MonoBehaviour
         model.position += target - current;
     }
 
+    // A talp magassága (világ koordinátában), diagnosztikához
+    public float BottomY()
+    {
+        if (model == null)
+            return 0f;
+
+        Renderer[] renderers = model.GetComponentsInChildren<Renderer>();
+        return renderers.Length == 0 ? 0f : GetBounds(renderers).min.y;
+    }
+
+    // A háló saját méretéből számol (mindig friss, a Renderer.bounds-szal ellentétben)
     Bounds GetBounds(Renderer[] renderers)
     {
-        Bounds bounds = renderers[0].bounds;
-        for (int i = 1; i < renderers.Length; i++)
-            bounds.Encapsulate(renderers[i].bounds);
-        return bounds;
+        bool first = true;
+        Bounds result = new Bounds();
+
+        foreach (Renderer r in renderers)
+        {
+            Bounds b;
+            MeshFilter mf = r.GetComponent<MeshFilter>();
+            if (mf != null && mf.sharedMesh != null)
+                b = TransformBounds(mf.sharedMesh.bounds, r.transform.localToWorldMatrix);
+            else
+                b = r.bounds;
+
+            if (first)
+            {
+                result = b;
+                first = false;
+            }
+            else
+            {
+                result.Encapsulate(b);
+            }
+        }
+        return result;
+    }
+
+    Bounds TransformBounds(Bounds local, Matrix4x4 matrix)
+    {
+        Vector3 c = local.center;
+        Vector3 e = local.extents;
+
+        Bounds result = new Bounds(matrix.MultiplyPoint3x4(c + new Vector3(-e.x, -e.y, -e.z)), Vector3.zero);
+        for (int i = 1; i < 8; i++)
+        {
+            Vector3 corner = c + new Vector3(
+                (i & 1) == 0 ? -e.x : e.x,
+                (i & 2) == 0 ? -e.y : e.y,
+                (i & 4) == 0 ? -e.z : e.z);
+            result.Encapsulate(matrix.MultiplyPoint3x4(corner));
+        }
+        return result;
     }
 }

@@ -13,6 +13,9 @@ public class GodPowers : MonoBehaviour
 
     [Header("Plant tree (Q)")]
     public GameObject treePrefab;
+    public GameObject bushPrefab;       // B: bokor ültetése
+    public float plantLift = 0.03f;     // pár cm emelés, hogy a talp ne süllyedjen a padlóba
+    public float minPlantDistance = 3f; // ennél közelebb nem ültet (különben a képedbe nõne)
     public float plantRange = 15f;
     public float plantCooldown = 3f;
     public int maxTrees = 25;
@@ -80,7 +83,9 @@ public class GodPowers : MonoBehaviour
             return;
 
         if (Keyboard.current.qKey.wasPressedThisFrame)
-            TryPlantTree();
+            TryPlant(treePrefab);
+        if (Keyboard.current.bKey.wasPressedThisFrame)
+            TryPlant(bushPrefab);
         if (Keyboard.current.nKey.wasPressedThisFrame)
             ToggleNight();
         if (Keyboard.current.rKey.wasPressedThisFrame)
@@ -94,9 +99,15 @@ public class GodPowers : MonoBehaviour
 
     // ---------- Fa ültetése ----------
 
-    void TryPlantTree()
+    void TryPlant(GameObject prefab)
     {
-        if (treePrefab == null || cameraTransform == null)
+        if (prefab == null)
+        {
+            Say("No prefab assigned in the GodPowers component.");
+            return;
+        }
+
+        if (cameraTransform == null)
             return;
 
         if (Time.time < nextPlantTime)
@@ -115,6 +126,12 @@ public class GodPowers : MonoBehaviour
         if (!Physics.Raycast(ray, out RaycastHit hit, plantRange) || hit.normal.y < 0.7f)
             return;
 
+        if (hit.distance < minPlantDistance)
+        {
+            Say("Too close.");
+            return;
+        }
+
         // Ne ültessünk akadályra
         if (Physics.CheckSphere(hit.point + Vector3.up * 1.2f, 0.8f))
         {
@@ -122,7 +139,18 @@ public class GodPowers : MonoBehaviour
             return;
         }
 
-        GameObject tree = Instantiate(treePrefab, hit.point, Quaternion.Euler(0f, Random.Range(0f, 360f), 0f));
+        GameObject tree = Instantiate(prefab, hit.point, Quaternion.Euler(0f, Random.Range(0f, 360f), 0f));
+        // A modell talpát a méretezés elõtt (1-es skálán) pontosan a talajra illesztjük
+        foreach (ModelFitter fitter in tree.GetComponentsInChildren<ModelFitter>())
+            fitter.Fit();
+        tree.transform.position += Vector3.up * plantLift;
+
+        // DEBUG: remove once planting looks right
+        ModelFitter probe = tree.GetComponentInChildren<ModelFitter>();
+        if (probe != null)
+            Debug.Log("Planted '" + prefab.name + "': ground y=" + hit.point.y.ToString("F2") + ", model bottom y=" + probe.BottomY().ToString("F2"));
+
+        tree.transform.localScale *= Random.Range(0.85f, 1.15f); // kis méretváltozatosság, hogy ne legyenek egyformák
         StartCoroutine(Grow(tree.transform));
 
         plantedCount++;
@@ -247,7 +275,7 @@ public class GodPowers : MonoBehaviour
         {
             legendStyle = new GUIStyle(GUI.skin.label);
             legendStyle.fontSize = 18;
-            legendStyle.alignment = TextAnchor.MiddleRight;
+            legendStyle.alignment = TextAnchor.MiddleLeft;
             legendStyle.normal.textColor = new Color(1f, 1f, 1f, 0.55f);
 
             statusStyle = new GUIStyle(GUI.skin.label);
@@ -272,8 +300,11 @@ public class GodPowers : MonoBehaviour
             GUI.color = Color.white;
         }
 
-        GUI.Label(new Rect(Screen.width - 620, Screen.height - 40, 600, 30),
-                  "Q - plant tree      N - day / night      R - rain", legendStyle);
+        // A képességek súgója a TipOverlay súgója fölött, egy sorban
+        float scale = Mathf.Clamp(Screen.height / 1080f, 0.6f, 1.6f);
+        legendStyle.fontSize = Mathf.RoundToInt(18f * scale);
+        GUI.Label(new Rect(20f * scale, Screen.height - 95f * scale, Screen.width - 40f * scale, 30f * scale),
+                  "Q plant tree    B plant bush    N day / night    R rain", legendStyle);
 
         if (statusTimer > 0f)
             GUI.Label(new Rect(0, Screen.height * 0.35f, Screen.width, 40), statusText, statusStyle);

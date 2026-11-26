@@ -278,6 +278,9 @@ MonoBehaviour:
   cameraTransform: {fileID: 1373878922}
   sun: {fileID: 203844588}
   treePrefab: {fileID: 1624718210857462739, guid: f128de4e48a982c4985d6d71fd3bc58e, type: 3}
+  bushPrefab: {fileID: 6651670939754277764, guid: 06ebf4abe31e1aa43aa4ae81835c60df, type: 3}
+  plantLift: 0.03
+  minPlantDistance: 3
   plantRange: 15
   plantCooldown: 3
   maxTrees: 25
@@ -1181,41 +1184,11 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -0.08437538
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 8642508997742956610, guid: f128de4e48a982c4985d6d71fd3bc58e, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1624718210857462739, guid: f128de4e48a982c4985d6d71fd3bc58e, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1052586714}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f128de4e48a982c4985d6d71fd3bc58e, type: 3}
---- !u!1 &1052586712 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1624718210857462739, guid: f128de4e48a982c4985d6d71fd3bc58e, type: 3}
-  m_PrefabInstance: {fileID: 1052586711}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &1052586713 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5092832312068296389, guid: f128de4e48a982c4985d6d71fd3bc58e, type: 3}
-  m_PrefabInstance: {fileID: 1052586711}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1052586714
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1052586712}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e19bef53e45370b49b525c0a9f83c9b0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ModelFitter
-  model: {fileID: 1052586713}
-  targetHeight: 3
-  groundOffset: 0
-  fitOnAwake: 1
 --- !u!1 &1085752119
 GameObject:
   m_ObjectHideFlags: 0
