@@ -145,11 +145,6 @@ public class GodPowers : MonoBehaviour
             fitter.Fit();
         tree.transform.position += Vector3.up * plantLift;
 
-        // DEBUG: remove once planting looks right
-        ModelFitter probe = tree.GetComponentInChildren<ModelFitter>();
-        if (probe != null)
-            Debug.Log("Planted '" + prefab.name + "': ground y=" + hit.point.y.ToString("F2") + ", model bottom y=" + probe.BottomY().ToString("F2"));
-
         tree.transform.localScale *= Random.Range(0.85f, 1.15f); // kis méretváltozatosság, hogy ne legyenek egyformák
         StartCoroutine(Grow(tree.transform));
 
