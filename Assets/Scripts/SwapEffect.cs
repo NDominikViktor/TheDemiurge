@@ -18,7 +18,7 @@ public class SwapEffect : MonoBehaviour
     // strength: 0-1, mennyire erõs a villanás
     public void Flash(float strength = 0.8f)
     {
-        alpha = Mathf.Clamp01(strength);
+        alpha = Mathf.Clamp01(strength * (GameSettings.ReduceGlitch ? 0.3f : 1f));
     }
 
     void Update()

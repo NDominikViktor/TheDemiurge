@@ -28,6 +28,7 @@ public class WorkerAnimator : MonoBehaviour
     private float feetOffset = -1f;
     private float phase;
     private Renderer carryRenderer;
+    private float previousSwing;
 
     void Start()
     {
@@ -67,6 +68,11 @@ public class WorkerAnimator : MonoBehaviour
         {
             // Vágás: elõre dõlve lendít
             float swing = Mathf.Sin(phase * chopSpeed);
+
+            // A lendítés mélypontján szól az ütés
+            if (previousSwing > 0f && swing <= 0f && GameAudio.Instance != null)
+                GameAudio.Instance.PlayChopAt(transform.position);
+            previousSwing = swing;
             model.RotateAround(feet, transform.right, chopLean + swing * chopSwing);
         }
         else if (speed > 0.15f)

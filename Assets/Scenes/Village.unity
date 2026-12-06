@@ -483,6 +483,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1863479017011346228, guid: 67cd0912d3c2d834d96b2ba0f5c024ad, type: 3}
+      propertyPath: chop
+      value: 
+      objectReference: {fileID: 8300000, guid: 2d3bfa10c05535e45be6f33139c938f8, type: 3}
+    - target: {fileID: 1863479017011346228, guid: 67cd0912d3c2d834d96b2ba0f5c024ad, type: 3}
+      propertyPath: step
+      value: 
+      objectReference: {fileID: 8300000, guid: 20eab719984ca3b42937668fa5cca15b, type: 3}
     - target: {fileID: 4825494614971056173, guid: 67cd0912d3c2d834d96b2ba0f5c024ad, type: 3}
       propertyPath: m_Name
       value: GameAudio
@@ -877,6 +885,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Stockpile
   wood: 0
   food: 3
+  totalWood: 0
+  totalFood: 0
   goal: 2
 --- !u!65 &995289548
 BoxCollider:

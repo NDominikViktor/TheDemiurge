@@ -11,6 +11,8 @@ public class GameAudio : MonoBehaviour
     public AudioClip npcTalk;
     public AudioClip ambient;
     public AudioClip glitch;
+    public AudioClip step;
+    public AudioClip chop;
 
     [Header("Volume")]
     [Range(0f, 1f)] public float sfxVolume = 0.8f;
@@ -42,6 +44,19 @@ public class GameAudio : MonoBehaviour
     public void PlayDoorOpen() { Play(doorOpen); }
     public void PlayNpcTalk() { Play(npcTalk); }
     public void PlayGlitch() { Play(glitch); }
+
+    public void PlayStep()
+    {
+        if (step != null)
+            sfxSource.PlayOneShot(step, sfxVolume * 0.4f);
+    }
+
+    // A vágás hangja a dolgozó helyén szól, így távolról halkabb
+    public void PlayChopAt(Vector3 position)
+    {
+        if (chop != null)
+            AudioSource.PlayClipAtPoint(chop, position, sfxVolume);
+    }
 
     void Play(AudioClip clip)
     {

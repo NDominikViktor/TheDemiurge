@@ -58,9 +58,26 @@ public class EndSequence : MonoBehaviour
             yield return Fade(1f, 0f);
         }
 
+        // Statisztika a végén
+        currentLine = BuildStats();
+        yield return Fade(0f, 1f);
+        yield return new WaitForSeconds(lineHoldTime + 1.5f);
+        yield return Fade(1f, 0f);
+
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
         SceneManager.LoadScene(nextScene);
+    }
+
+    string BuildStats()
+    {
+        Stockpile stock = FindFirstObjectByType<Stockpile>();
+        int wood = stock != null ? stock.totalWood : 0;
+        int food = stock != null ? stock.totalFood : 0;
+        int seconds = Mathf.RoundToInt(Time.timeSinceLevelLoad);
+
+        return "Wood gathered: " + wood + "\nFood gathered: " + food +
+               "\nTime in the village: " + (seconds / 60) + ":" + (seconds % 60).ToString("00");
     }
 
     IEnumerator Fade(float from, float to)

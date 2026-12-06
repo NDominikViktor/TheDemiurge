@@ -17,6 +17,7 @@ public class PlayerController : MonoBehaviour
     private float verticalVelocity; // esés sebessége
     private Vector3 startPosition;
     private bool wasGrounded;
+    private float stepTimer;
 
     [Header("Special")]
     public bool respawnEnabled = true; // ha igaz, leesés után visszarakja a játékost
@@ -64,7 +65,7 @@ public class PlayerController : MonoBehaviour
 
     void Look()
     {
-        Vector2 delta = Mouse.current.delta.ReadValue() * mouseSensitivity;
+        Vector2 delta = Mouse.current.delta.ReadValue() * mouseSensitivity * GameSettings.SensitivityScale;
 
         // Jobbra-balra: a játékos teste forog
         transform.Rotate(0f, delta.x, 0f);
@@ -97,6 +98,22 @@ public class PlayerController : MonoBehaviour
 
         move.y = verticalVelocity;
         controller.Move(move * Time.deltaTime);
+
+        // Lépéshang
+        if (controller.isGrounded && (x != 0f || z != 0f))
+        {
+            stepTimer -= Time.deltaTime;
+            if (stepTimer <= 0f)
+            {
+                stepTimer = 0.45f;
+                if (GameAudio.Instance != null)
+                    GameAudio.Instance.PlayStep();
+            }
+        }
+        else
+        {
+            stepTimer = 0.1f;
+        }
     }
 
     void OnHardLanding()

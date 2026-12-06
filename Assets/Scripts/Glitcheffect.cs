@@ -75,6 +75,10 @@ public class GlitchEffect : MonoBehaviour
         if (glitchMaterial == null)
             return;
 
+        // Csökkentett módban csak egy nagyon rövid, remegés nélküli jelzés
+        if (GameSettings.ReduceGlitch)
+            duration = Mathf.Min(duration, 0.15f);
+
         if (running != null)
         {
             StopCoroutine(running);
@@ -95,7 +99,7 @@ public class GlitchEffect : MonoBehaviour
             SetGlitch(Random.value > 0.35f);
 
             if (cameraTransform != null)
-                cameraTransform.localPosition = cameraStart + Random.insideUnitSphere * shakeAmount;
+                cameraTransform.localPosition = cameraStart + Random.insideUnitSphere * (GameSettings.ReduceGlitch ? 0f : shakeAmount);
 
             yield return new WaitForSeconds(flickerInterval);
             t += flickerInterval;

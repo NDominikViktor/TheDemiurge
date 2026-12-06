@@ -1,0 +1,14 @@
+THE DEMIURGE - CREDITS
+
+A game by Novák Dominik Viktor
+
+3D models (https://poly.pizza)
+- Tree - Marc Solà
+- Bush - Jarlan Perez, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)
+- Cabin, Key, Bell, Mirror - Poly by Google, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)
+- Grave - Zsky
+- Farmer, Cube Crate - Quaternius, CC0 (https://creativecommons.org/publicdomain/zero/1.0/)
+- Lantern - Kay Lousberg
+- Scroll - Faith Barnett
+
+Sound effects, textures and the PS2 shader were generated for this project.

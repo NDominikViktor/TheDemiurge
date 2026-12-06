@@ -1429,6 +1429,8 @@ MonoBehaviour:
   npcTalk: {fileID: 8300000, guid: 0c3429941788e5a408be519adeb3a0f6, type: 3}
   ambient: {fileID: 8300000, guid: 43a25dc2269d192428ae0704c092b760, type: 3}
   glitch: {fileID: 8300000, guid: 63b2f1cab59587347a06118ba197a282, type: 3}
+  step: {fileID: 8300000, guid: 20eab719984ca3b42937668fa5cca15b, type: 3}
+  chop: {fileID: 8300000, guid: 2d3bfa10c05535e45be6f33139c938f8, type: 3}
   sfxVolume: 0.8
   ambientVolume: 0.25
 --- !u!4 &467656701
