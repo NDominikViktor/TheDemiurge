@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.AI;
 
 // Egy megépíthetõ dolog (kunyhó, szentély). Ha a raktárban van elég nyersanyag,
 // a dolgozók felépítik, és az árat levonja a raktárból.
@@ -89,15 +90,40 @@ public class HutBuilder : MonoBehaviour
 
         // Új dolgozó érkezik
         if (workerPrefab != null && spawnPoint != null)
-        {
-            WorkerNpc newWorker = Instantiate(workerPrefab, spawnPoint.position + Vector3.up, Quaternion.identity);
-            newWorker.stockpile = stockpile;
-        }
+            SpawnWorker();
 
         messageTimer = messageDuration;
 
         if (endSequence != null)
             endSequence.Begin(messageDuration);
+    }
+
+    // Az új dolgozó létrehozása a NavMesh-en, ellenõrzésekkel és naplózással
+    void SpawnWorker()
+    {
+        if (workerPrefab.gameObject.scene.IsValid())
+        {
+            Debug.LogWarning("HutBuilder: the Worker Prefab field points to an object in the scene. " +
+                             "Drag the Worker prefab from the Project window (Assets/Prefabs) instead.");
+        }
+
+        Vector3 position = spawnPoint.position;
+        if (NavMesh.SamplePosition(spawnPoint.position, out NavMeshHit hit, 5f, NavMesh.AllAreas))
+        {
+            position = hit.position;
+        }
+        else
+        {
+            Debug.LogWarning("HutBuilder: no NavMesh within 5 m of the spawn point " + spawnPoint.position +
+                             ". Move the spawn point onto the blue NavMesh area, otherwise the villager cannot move.");
+        }
+
+        // A dolgozó gyökere 1 méterrel a talp fölött van (Base Offset), az agent a Start-ban helyezi pontosan
+        WorkerNpc newWorker = Instantiate(workerPrefab, position + Vector3.up, Quaternion.identity);
+        newWorker.stockpile = stockpile;
+        newWorker.name = "Villager";
+
+        Debug.Log("HutBuilder: villager spawned at " + position + " (spawn point at " + spawnPoint.position + ")");
     }
 
     void OnGUI()
